@@ -1,0 +1,35 @@
+<LevelMetadata>
+    <LevelNumber>14</LevelNumber>
+    <LevelName>Level - 14 (Temple)</LevelName>
+    <LogicsToActorPrototypes>
+        <LogicToActorPrototype logic="TigerGuard" actorPrototype="ActorPrototype_Level14_TigerGuard" />
+        <LogicToActorPrototype logic="Omar" actorPrototype="ActorPrototype_Level14_Omar" />
+        <LogicToActorPrototype logic="BossStager" actorPrototype="ActorPrototype_Level14_BossStager" />
+        <LogicToActorPrototype logic="CrumblingPeg" actorPrototype="ActorPrototype_Level14_CrumblingPeg" />
+        <LogicToActorPrototype logic="PathElevator" actorPrototype="ActorPrototype_Level14_PathElevator" />
+        <LogicToActorPrototype logic="TProjectile" actorPrototype="ActorPrototype_Level14_PuffDartSpawner" />
+        <LogicToActorPrototype logic="LavaMouth" actorPrototype="ActorPrototype_Level14_LavaMouth" />
+        <LogicToActorPrototype logic="LavaGeyser" actorPrototype="ActorPrototype_Level14_LavaGeyser" />
+        <LogicToActorPrototype logic="LavaHand" actorPrototype="ActorPrototype_Level14_LavaHand" />
+        <LogicToActorPrototype logic="Elevator" actorPrototype="ActorPrototype_BaseElevator" />
+        <LogicToActorPrototype logic="TriggerElevator" actorPrototype="ActorPrototype_BaseElevator" />
+        <LogicToActorPrototype logic="OneWayTriggerElevator" actorPrototype="ActorPrototype_BaseElevator" />
+        <LogicToActorPrototype logic="Chameleon" actorPrototype="ActorPrototype_Null" />
+        <LogicToActorPrototype logic="TogglePeg" actorPrototype="ActorPrototype_Level14_TogglePeg" />
+        <LogicToActorPrototype logic="FloorSpike" actorPrototype="ActorPrototype_Level14_FloorSpike" />
+        <LogicToActorPrototype logic="TogglePeg2" actorPrototype="ActorPrototype_Level14_TogglePeg" />
+        <LogicToActorPrototype logic="FloorSpike2" actorPrototype="ActorPrototype_Level14_FloorSpike" />
+        <LogicToActorPrototype logic="TogglePeg3" actorPrototype="ActorPrototype_Level14_TogglePeg" />
+        <LogicToActorPrototype logic="FloorSpike3" actorPrototype="ActorPrototype_Level14_FloorSpike" />
+        <LogicToActorPrototype logic="TogglePeg4" actorPrototype="ActorPrototype_Level14_TogglePeg" />
+        <LogicToActorPrototype logic="FloorSpike4" actorPrototype="ActorPrototype_Level14_FloorSpike" />
+    </LogicsToActorPrototypes>
+    <ClawSpawnPositions>
+        <ClawSpawnPosition spawnNumber="0" x="1723" y="3130" />
+        <ClawSpawnPosition spawnNumber="1" x="9845" y="3037" />
+        <ClawSpawnPosition spawnNumber="2" x="19892" y="3549" />
+    </ClawSpawnPositions>
+    <TopLadderEnds>
+    </TopLadderEnds>
+    <TileDeathEffect type="LiquidSplash" offsetX="0" offsetY="-20" />
+</LevelMetadata>

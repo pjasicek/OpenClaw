@@ -1,0 +1,13 @@
+<Actor Type="Level14_LavaHand" Parent="ActorPrototype_BaseFloorSpike" ActorPrototypeName="ActorPrototype_Level14_LavaHand">
+    <FloorSpikeComponent>
+        <ActiveFrameIdx>7</ActiveFrameIdx>
+        <ActivateSound>/LEVEL14/SOUNDS/LAVAHAND.WAV</ActivateSound>
+    </FloorSpikeComponent>
+    <DamageAuraComponent>
+        <ActorFixture>
+            <Size width="50" height="60" />
+            <Offset x="0" y="0" />
+        </ActorFixture>
+        <Damage>20</Damage>
+    </DamageAuraComponent>
+</Actor>

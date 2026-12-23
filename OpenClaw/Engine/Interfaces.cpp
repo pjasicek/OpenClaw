@@ -237,6 +237,21 @@ std::string EnumToString_ActorPrototype(ActorPrototype actorProto)
         { ActorPrototype_Level13_RedTail, "ActorPrototype_Level13_RedTail" },
         { ActorPrototype_Level13_BossGem, "ActorPrototype_Level13_BossGem" },
         { ActorPrototype_Level13_BossStager, "ActorPrototype_Level13_BossStager" },
+        { ActorPrototype_Level14_TigerGuard, "ActorPrototype_Level14_TigerGuard" },
+        { ActorPrototype_Level14_Omar, "ActorPrototype_Level14_Omar" },
+        { ActorPrototype_Level14_OmarMagic, "ActorPrototype_Level14_OmarMagic" },
+        { ActorPrototype_Level14_BossStager, "ActorPrototype_Level14_BossStager" },
+        { ActorPrototype_Level14_BossGem, "ActorPrototype_Level14_BossGem" },
+        { ActorPrototype_Level14_CrumblingPeg, "ActorPrototype_Level14_CrumblingPeg" },
+        { ActorPrototype_Level14_TogglePeg, "ActorPrototype_Level14_TogglePeg" },
+        { ActorPrototype_Level14_FloorSpike, "ActorPrototype_Level14_FloorSpike" },
+        { ActorPrototype_Level14_PathElevator, "ActorPrototype_Level14_PathElevator" },
+        { ActorPrototype_Level14_PuffDartSpawner, "ActorPrototype_Level14_PuffDartSpawner" },
+        { ActorPrototype_Level14_Fireball_Left, "ActorPrototype_Level14_Fireball_Left" },
+        { ActorPrototype_Level14_Fireball_Right, "ActorPrototype_Level14_Fireball_Right" },
+        { ActorPrototype_Level14_LavaMouth, "ActorPrototype_Level14_LavaMouth" },
+        { ActorPrototype_Level14_LavaGeyser, "ActorPrototype_Level14_LavaGeyser" },
+        { ActorPrototype_Level14_LavaHand, "ActorPrototype_Level14_LavaHand" },
 
         //=======================================
         // Menu
@@ -488,6 +503,21 @@ ActorPrototype StringToEnum_ActorPrototype(const std::string& actorProtoStr)
         { "ActorPrototype_Level13_RedTail", ActorPrototype_Level13_RedTail },
         { "ActorPrototype_Level13_BossGem", ActorPrototype_Level13_BossGem },
         { "ActorPrototype_Level13_BossStager", ActorPrototype_Level13_BossStager },
+        { "ActorPrototype_Level14_TigerGuard", ActorPrototype_Level14_TigerGuard },
+        { "ActorPrototype_Level14_Omar", ActorPrototype_Level14_Omar },
+        { "ActorPrototype_Level14_OmarMagic", ActorPrototype_Level14_OmarMagic },
+        { "ActorPrototype_Level14_BossStager", ActorPrototype_Level14_BossStager },
+        { "ActorPrototype_Level14_BossGem", ActorPrototype_Level14_BossGem },
+        { "ActorPrototype_Level14_CrumblingPeg", ActorPrototype_Level14_CrumblingPeg },
+        { "ActorPrototype_Level14_TogglePeg", ActorPrototype_Level14_TogglePeg },
+        { "ActorPrototype_Level14_FloorSpike", ActorPrototype_Level14_FloorSpike },
+        { "ActorPrototype_Level14_PathElevator", ActorPrototype_Level14_PathElevator },
+        { "ActorPrototype_Level14_PuffDartSpawner", ActorPrototype_Level14_PuffDartSpawner },
+        { "ActorPrototype_Level14_Fireball_Left", ActorPrototype_Level14_Fireball_Left },
+        { "ActorPrototype_Level14_Fireball_Right", ActorPrototype_Level14_Fireball_Right },
+        { "ActorPrototype_Level14_LavaMouth", ActorPrototype_Level14_LavaMouth },
+        { "ActorPrototype_Level14_LavaGeyser", ActorPrototype_Level14_LavaGeyser },
+        { "ActorPrototype_Level14_LavaHand", ActorPrototype_Level14_LavaHand },
 
         //=======================================
         // Menu
