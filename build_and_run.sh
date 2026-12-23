@@ -7,7 +7,7 @@ fi
 
 echo "Build binary ..."
 cd build
-make -j$(nproc)
+make -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
 
 cd ../Build_Release
 
@@ -16,5 +16,4 @@ rm -f ASSETS.ZIP
 (cd ASSETS && zip -r ../ASSETS.ZIP .)
 
 echo "Run ..."
-cp openclaw OpenClaw
-./OpenClaw
+./openclaw
