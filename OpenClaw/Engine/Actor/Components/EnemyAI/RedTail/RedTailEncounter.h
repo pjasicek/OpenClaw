@@ -42,5 +42,6 @@ protected:
     virtual void VOnBossFightEnded(bool isBossDead) override;
 
 private:
-
+    // Where the gem appears when boss dies. Boss position is used if not specified
+    Point m_GemPosition;
 };

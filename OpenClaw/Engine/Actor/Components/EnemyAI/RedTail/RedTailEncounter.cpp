@@ -40,6 +40,8 @@ bool RedTailAIStateComponent::VDelegateInit(TiXmlElement* pData)
         return false;
     }
 
+    SetPointIfDefined(&m_GemPosition, pData->FirstChildElement("GemPosition"), "x", "y");
+
     return true;
 }
 
@@ -108,8 +110,10 @@ void RedTailAIStateComponent::VOnBossFightEnded(bool isBossDead)
             new EventData_Request_Play_Sound(soundInfo)));
 
         StrongActorPtr pGem = ActorTemplates::CreateActor(
-            ActorPrototype_Level13_BossGem,
-            m_pOwner->GetPositionComponent()->GetPosition());
+            // Omar (level 14) shares this encounter
+            g_pApp->GetGameLogic()->GetCurrentLevelData()->GetLevelNumber() == 14
+                ? ActorPrototype_Level14_BossGem : ActorPrototype_Level13_BossGem,
+            m_GemPosition.IsZeroXY() ? m_pOwner->GetPositionComponent()->GetPosition() : m_GemPosition);
 
         /*Point gemForce(-3.5, -7);
         g_pApp->GetGameLogic()->VGetGamePhysics()->VApplyLinearImpulse(pGem->GetGUID(), gemForce);*/

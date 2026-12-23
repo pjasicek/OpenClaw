@@ -1,0 +1,11 @@
+<Actor Type="Level14_CrumblingPeg" Parent="ActorPrototype_BaseCrumblingPeg" ActorPrototypeName="ActorPrototype_Level14_CrumblingPeg">
+	<ActorRenderComponent>
+		<ImagePath>/LEVEL14/IMAGES/CRUMBLINPEG2/*</ImagePath>
+		<Palette>/LEVEL14/PALETTES/MAIN.PAL</Palette>
+	</ActorRenderComponent>
+	<CrumblingPegAIComponent>
+		<CrumbleDelay>0</CrumbleDelay> <!-- DEFINED IN CODE -->
+		<CrumbleFrameIdx>5</CrumbleFrameIdx> <!-- DEFINED IN CODE -->
+		<CrumbleSound>/LEVEL14/SOUNDS/PEGCRUMBLE.WAV</CrumbleSound> <!-- DEFINED IN CODE -->
+	</CrumblingPegAIComponent>
+</Actor>

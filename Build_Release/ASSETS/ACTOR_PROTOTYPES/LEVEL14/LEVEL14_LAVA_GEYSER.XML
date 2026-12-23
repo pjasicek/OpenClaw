@@ -1,0 +1,13 @@
+<Actor Type="Level14_LavaGeyser" Parent="ActorPrototype_BaseFloorSpike" ActorPrototypeName="ActorPrototype_Level14_LavaGeyser">
+    <FloorSpikeComponent>
+        <ActiveFrameIdx>8</ActiveFrameIdx>
+        <ActivateSound>/LEVEL14/SOUNDS/LAVAGEYSER1.WAV</ActivateSound>
+    </FloorSpikeComponent>
+    <DamageAuraComponent>
+        <ActorFixture>
+            <Size width="40" height="120" />
+            <Offset x="0" y="-10" />
+        </ActorFixture>
+        <Damage>20</Damage>
+    </DamageAuraComponent>
+</Actor>

@@ -239,11 +239,19 @@ inline TiXmlElement* WwdObjectToXml(WwdObject* wwdObject, std::string& imagesRoo
         {
             wwdObject->i = 1;
         }
-        tmpImageSet += ToStr(wwdObject->i) + ".PID";
+        // These level 14 images have no number in their name
+        if (levelNumber == 14 && (imageSet == "LEVEL_WALL" || imageSet == "LEVEL_GONG" || imageSet == "LEVEL_SIAMESE"))
+        {
+            tmpImageSet += ".PID";
+        }
+        else
+        {
+            tmpImageSet += ToStr(wwdObject->i) + ".PID";
+        }
     }
 
     // Level 9 and 10 SHOOTERS_PUFFDARTLEFT is screwed
-    if ((levelNumber == 9 || levelNumber == 10 || levelNumber == 13) &&
+    if ((levelNumber == 9 || levelNumber == 10 || levelNumber == 13 || levelNumber == 14) &&
             tmpImageSet.find("SHOOTERS") != std::string::npos)
     {
         std::replace(tmpImageSet.begin(), tmpImageSet.end(), '_', '/');
@@ -748,7 +756,9 @@ inline TiXmlElement* WwdObjectToXml(WwdObject* wwdObject, std::string& imagesRoo
              logic == "Siren" ||
              logic == "Fish" ||
              logic == "Aquatis" ||
-             logic == "RedTail")
+             logic == "RedTail" ||
+             logic == "TigerGuard" ||
+             logic == "Omar")
     {
         SAFE_DELETE(pActorElem);
         if (actorProto == ActorPrototype_None)
@@ -927,6 +937,14 @@ inline TiXmlElement* WwdObjectToXml(WwdObject* wwdObject, std::string& imagesRoo
             projectileSpawnOffset.Set(60, 0);
         }
 
+        // Level 14 launchers shoot fireballs
+        if (levelNumber == 14)
+        {
+            const bool isLeft = imageSet.find("LEFT") != std::string::npos;
+            shootAnim = isLeft ? "launchleft" : "launchright";
+            projectileProto = isLeft ? ActorPrototype_Level14_Fireball_Left : ActorPrototype_Level14_Fireball_Right;
+        }
+
         assert(!shootAnim.empty());
         assert(projectileProto != ActorPrototype_None);
 
@@ -1017,7 +1035,8 @@ inline TiXmlElement* WwdObjectToXml(WwdObject* wwdObject, std::string& imagesRoo
             tmpImageSet,
             pathElevatorDef);
     }
-    else if (logic.find("FloorSpike") != std::string::npos)
+    else if (logic.find("FloorSpike") != std::string::npos ||
+             logic == "LavaMouth" || logic == "LavaGeyser" || logic == "LavaHand")
     {
         SAFE_DELETE(pActorElem);
         if (actorProto == ActorPrototype_None)
@@ -1026,7 +1045,7 @@ inline TiXmlElement* WwdObjectToXml(WwdObject* wwdObject, std::string& imagesRoo
         }
 
         int logicNumber = 0;
-        if (logic == "FloorSpike")
+        if (logic == "FloorSpike" || logic.find("Lava") == 0)
         {
             logicNumber = 0;
         }
