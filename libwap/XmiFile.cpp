@@ -364,7 +364,8 @@ MidiFile* WAP_XmiToMidiFromData(char* xmiData, size_t xmiLength)
     if (!bufOutput.write("MTrk\xBA\xAD\xF0\x0D", 8))
         return NULL;
 
-    std::sort(lstTokens.begin(), lstTokens.end());
+    // Events at the same time must keep their order (e.g. program change before note)
+    std::stable_sort(lstTokens.begin(), lstTokens.end());
 
     iTokenTime = 0;
     iTokenType = 0;
@@ -414,7 +415,7 @@ MidiFile* WAP_XmiToMidiFromData(char* xmiData, size_t xmiLength)
     bufOutput.writeBigEndianUInt32(iLength);
 
     buf = (char*)bufOutput.takeData(&midiLength);
-    data = (char *)malloc(midiLength * sizeof(char));
+    data = new char[midiLength]; // freed by delete[] in WAP_MidiDestroy
     memcpy(data, buf, midiLength);
     delete[] buf;
 

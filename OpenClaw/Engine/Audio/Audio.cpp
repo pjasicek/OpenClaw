@@ -60,6 +60,15 @@ bool Audio::Initialize(const GameOptions& config)
         return false;
     }
 
+#ifdef __APPLE__
+    // Music is MIDI and SDL_mixer needs a sound bank to play it. Use the one built into macOS
+    // unless user picked their own with the SDL_SOUNDFONTS environment variable.
+    if (!SDL_getenv("SDL_SOUNDFONTS"))
+    {
+        Mix_SetSoundFonts("/System/Library/Components/CoreAudio.component/Contents/Resources/gs_instruments.dls");
+    }
+#endif
+
     Mix_AllocateChannels(config.mixingChannels);
 
     int reservedChannels = Mix_ReserveChannels(16);

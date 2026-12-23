@@ -68,6 +68,11 @@ Zip all content inside `Build_Release/ASSETS` directory to `ASSETS.ZIP` file.
   - For hearing background music play, you need to install **timidity (or timidity++)** and **freepats**. Some linux distributions come with it by default, some do not (fedora, archlinux)
   - Does not work with SDL 2.0.6 - if you have the latest one from repository, you should be fine
   
+### macOS (Apple Silicon native)
+  - Copy `CLAW.REZ` from the original game to `Build_Release`
+  - `./build_macos.sh --run` installs missing Homebrew libraries, builds an arm64 binary and starts it
+  - Music uses the sound bank built into macOS. Set `SDL_SOUNDFONTS=/path/to/file.sf2` to use another one
+
 ### Android
   
   - Compilation / Deployment steps will be updated in near future, game itself is successfully running on Android

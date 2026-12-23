@@ -18,6 +18,21 @@ int RunGameEngine(int argc, char** argv)
         LOG_WARNING("Failed to set high priority class to this process");
     }
 
+#ifdef __APPLE__
+    // Started from Finder the working directory is "/" - use the folder with the binary instead
+    if (!TryToFindFile("config.xml"))
+    {
+        if (char* basePath = SDL_GetBasePath())
+        {
+            if (TryToFindFile((std::string(basePath) + "config.xml").c_str()) && chdir(basePath) != 0)
+            {
+                LOG_WARNING("Failed to change working directory to: " + std::string(basePath));
+            }
+            SDL_free(basePath);
+        }
+    }
+#endif
+
     std::string userDirectory = "";
 
 #if defined(__ANDROID__)
