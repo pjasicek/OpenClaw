@@ -353,6 +353,14 @@ void BaseGameApp::OnEvent(SDL_Event& event)
         case SDL_FINGERDOWN:
         case SDL_FINGERMOTION:
         {
+#ifdef __APPLE__
+            // SDL reports Mac trackpads as (indirect) touch devices. Without this, fingers
+            // resting on the trackpad would be handled as touch screen controls.
+            if (SDL_GetTouchDeviceType(event.tfinger.touchId) != SDL_TOUCH_DEVICE_DIRECT)
+            {
+                break;
+            }
+#endif
             if (m_pTouchManager) {
                 switch (event.type) {
                     case SDL_FINGERUP:
